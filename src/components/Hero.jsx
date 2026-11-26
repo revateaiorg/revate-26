@@ -138,7 +138,7 @@ const Hero = () => {
 
           {/* Description */}
           <BlurText
-            text="Revate AI builds AI voice receptionists, chatbots, n8n workflow automations, and custom websites to help businesses connect their tools and simplify everyday work."
+            text="Revate AI builds AI voice receptionists, chatbots, AI workflow automations, and custom websites to help businesses connect their tools and simplify everyday work."
             delay={55}
             animateBy="words"
             direction="top"
