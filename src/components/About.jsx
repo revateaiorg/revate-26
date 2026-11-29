@@ -344,8 +344,8 @@ const WhyChooseCard = ({ card }) => {
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 ${card.light
-            ? "opacity-[0.14] mix-blend-multiply"
-            : "opacity-[0.55] mix-blend-overlay"
+          ? "opacity-[0.14] mix-blend-multiply"
+          : "opacity-[0.55] mix-blend-overlay"
           }`}
         style={{ backgroundImage: grain, backgroundSize: "220px 220px" }}
       />

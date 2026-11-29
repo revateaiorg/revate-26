@@ -579,7 +579,7 @@ export default function Demo() {
       <Navbar />
 
       {/* Desktop quick section dots for smooth 100vh client walkthrough */}
-      <aside className="demo-section-rail" aria-label="Demo section navigation">
+      {/* <aside className="demo-section-rail" aria-label="Demo section navigation">
         {SECTIONS.map((sec) => (
           <a
             key={sec.id}
@@ -590,11 +590,11 @@ export default function Demo() {
             <i aria-hidden="true" />
           </a>
         ))}
-      </aside>
+      </aside> */}
 
       <main className="demo-page">
         {/* SECTION 1 (100vh): Grounded Agency Demo Landing */}
-        <section id="demo-overview" className="demo-viewport-section demo-hero-section">
+        <section id="demo-overview" className="max-h-screen demo-viewport-section demo-hero-section">
           <div className="demo-container demo-hero-grid">
             <div className="demo-hero-left">
               <span className="demo-label"><i className="demo-label-dot" /> AI RECEPTIONIST · WHATSAPP + CALLS</span>
@@ -623,12 +623,12 @@ export default function Demo() {
                 </button>
               </div>
 
-              <div className="demo-hero-trust"><span><CheckCircle2 size={15}/> Answer calls 24/7</span><span><CheckCircle2 size={15}/> Reply on WhatsApp</span><span><CheckCircle2 size={15}/> Help request bookings</span></div>
+              <div className="demo-hero-trust"><span><CheckCircle2 size={15} /> Answer calls 24/7</span><span><CheckCircle2 size={15} /> Reply on WhatsApp</span><span><CheckCircle2 size={15} /> Help request bookings</span></div>
 
             </div>
             <div className="demo-hero-channels" aria-label="Choose a demo">
-              <a href="#whatsapp-demo" className="demo-float-chip chip-wa"><MessageCircle size={14}/> WhatsApp chat <ArrowRight size={13}/></a>
-              <a href="#voice-demo" className="demo-float-chip chip-call"><PhoneCall size={14}/> AI voice call <ArrowRight size={13}/></a>
+              <a href="#whatsapp-demo" className="demo-float-chip chip-wa"><MessageCircle size={14} /> WhatsApp chat <ArrowRight size={13} /></a>
+              <a href="#voice-demo" className="demo-float-chip chip-call"><PhoneCall size={14} /> AI voice call <ArrowRight size={13} /></a>
             </div>
           </div>
         </section>
