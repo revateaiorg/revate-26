@@ -8,7 +8,12 @@
     <city>Chennai</city>
     <region code="IN-TN">Tamil Nadu</region>
     <country code="IN">India</country>
+    <geo><latitude>13.0827</latitude><longitude>80.2707</longitude></geo>
   </location>
+  <languages>
+    <language>English</language>
+    <language>Tamil</language>
+  </languages>
   <contact><email>revateai.org@gmail.com</email><telephone>+919962713368</telephone></contact>
   <services>
     <service><name>AI voice receptionists</name><url>https://www.revateai.com/#ai-voice-receptionists</url></service>
@@ -17,6 +22,7 @@
     <service><name>Custom web development</name><url>https://www.revateai.com/#web-development</url></service>
     <service><name>UI/UX design</name><url>https://www.revateai.com/#ui-ux-design</url></service>
   </services>
+  <demo>https://www.revateai.com/demo</demo>
   <socialPreview width="1200" height="630">https://www.revateai.com/social-preview.png</socialPreview>
   <sitemap>https://www.revateai.com/sitemap.xml</sitemap>
 </businessProfile>

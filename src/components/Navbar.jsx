@@ -3,12 +3,14 @@ import { createPortal } from "react-dom";
 import Logo from "../assets/logo.png"; // Adjust the path as necessary
 
 // `target` = the section id to scroll to (defaults to `id`)
+// `href` = route path for dedicated pages (e.g. `/demo`)
 const NAV_LINKS = [
   { id: "about", label: "About Us" },
   { id: "services", label: "Services" },
   { id: "works", label: "Works" },
   { id: "process", label: "Process" },
   { id: "faq", label: "FAQs", target: "faq" },
+  { id: "demo", label: "Demo", href: "/demo" },
 ];
 
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-0.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-0.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
@@ -18,7 +20,10 @@ const scrollToSection = (id) => {
   if (el) {
     const y = el.getBoundingClientRect().top + window.pageYOffset - 100;
     window.scrollTo({ top: y, behavior: "smooth" });
+    return;
   }
+  // When on a sub-route such as /demo, navigate back to the home section anchor.
+  window.location.href = `/#${id}`;
 };
 
 const ArrowIcon = ({ className = "h-4 w-4" }) => (
@@ -112,12 +117,16 @@ const MobileMenu = ({ isOpen, onClose, onNavigate }) => {
 
         {/* Links */}
         <nav aria-label="Mobile navigation" className="mt-[7svh] flex flex-col">
-          {NAV_LINKS.map(({ id, label, target }, i) => (
+          {NAV_LINKS.map(({ id, label, target, href }, i) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={href ?? `/#${target ?? id}`}
               tabIndex={isOpen ? 0 : -1}
               onClick={(e) => {
+                if (href) {
+                  onClose();
+                  return;
+                }
                 e.preventDefault();
                 onNavigate(target ?? id);
               }}
@@ -256,15 +265,13 @@ const Navbar = () => {
         className={`font-content fixed top-3 md:top-5 left-0 w-full z-50 px-4 transition-transform duration-350 ease-out ${isVisible ? "translate-y-0" : "-translate-y-[150%] pointer-events-none"
           }`}
       >
-        <div className="md:max-w-[1300px] mx-auto bg-black/20 backdrop-blur-md border border-white/15 shadow-lg rounded-2xl text-white px-5 py-3 md:py-4">
+        <div className="md:max-w-[1300px] mx-auto bg-[#060b16]/80 backdrop-blur-xl border border-white/15 shadow-[0_12px_36px_-10px_rgba(0,0,0,0.55)] rounded-2xl text-white px-5 py-3 md:py-4">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div className="flex items-center space-x-2">
               <a
                 href="/"
                 aria-label="Revate AI Homepage"
-                target="_blank"
-                rel="noopener noreferrer"
               >
                 <img src={Logo} alt="Revate AI Logo" className="w-30 md:w-35" />
               </a>
@@ -272,14 +279,17 @@ const Navbar = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8 font-light gap-2">
-              {NAV_LINKS.map(({ id, label, target }) => (
+              {NAV_LINKS.map(({ id, label, target, href }) => (
                 <a
                   key={id}
-                  href={`#${id}`}
+                  href={href ?? `/#${target ?? id}`}
                   className="hover:text-gray-300 transition-colors"
                   onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(target ?? id);
+                    if (href) return;
+                    if (document.getElementById(target ?? id)) {
+                      e.preventDefault();
+                      scrollToSection(target ?? id);
+                    }
                   }}
                 >
                   {label}
@@ -294,9 +304,13 @@ const Navbar = () => {
                 <div className="absolute -inset-1 rounded-2xl bg-blue-500/40 blur-lg opacity-50 transition-all duration-500 group-hover:opacity-100"></div>
 
                 <a
-                  href="#contact"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/#contact"
+                  onClick={(e) => {
+                    if (document.getElementById("contact")) {
+                      e.preventDefault();
+                      scrollToSection("contact");
+                    }
+                  }}
                   className="relative inline-flex items-center gap-2 overflow-hidden rounded-xl px-6 py-2 text-white
         bg-gradient-to-b from-blue-400 to-blue-600
         shadow-[inset_0_1px_0_0_rgba(255,255,255,0.35),0_6px_18px_-6px_rgba(59,130,246,0.8)]

@@ -1,10 +1,18 @@
 import React from "react";
-import { Linkedin, Twitter, Instagram, Facebook, Github } from "lucide-react";
+import { Linkedin, Instagram, Facebook } from "lucide-react";
 import Logo from "../assets/logo.png"; // Assuming you have a logo image
+
+const navigateToSection = (e, id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  e.preventDefault();
+  const y = el.getBoundingClientRect().top + window.pageYOffset - 100;
+  window.scrollTo({ top: y, behavior: "smooth" });
+};
 
 const Footer = () => {
   return (
-    <footer className="font-content border-t border-gray-900 text-white mt-10">
+    <footer className="font-content border-t border-gray-900 text-white bg-black">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-12 lg:py-16">
         {/* Main Footer Content */}
         <div className="flex flex-col lg:flex-row justify-between items-center gap-8 lg:gap-32 mb-8 ">
@@ -72,7 +80,8 @@ const Footer = () => {
               <ul className="space-y-3">
                 <li>
                   <a
-                    href="#services"
+                    href="/#services"
+                    onClick={(e) => navigateToSection(e, "services")}
                     className="hover:text-gray-300 transition-colors"
                   >
                     Web Development
@@ -80,7 +89,8 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="#services"
+                    href="/#services"
+                    onClick={(e) => navigateToSection(e, "services")}
                     className="hover:text-gray-300 transition-colors"
                   >
                     AI Automation
@@ -88,7 +98,8 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="#services"
+                    href="/#services"
+                    onClick={(e) => navigateToSection(e, "services")}
                     className="hover:text-gray-300 transition-colors"
                   >
                     UI/UX Design
@@ -96,7 +107,8 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="#services"
+                    href="/#services"
+                    onClick={(e) => navigateToSection(e, "services")}
                     className="hover:text-gray-300 transition-colors"
                   >
                     AI Chatbot Development
@@ -104,7 +116,8 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="#services"
+                    href="/#services"
+                    onClick={(e) => navigateToSection(e, "services")}
                     className="hover:text-gray-300 transition-colors"
                   >
                     SEO
@@ -124,76 +137,41 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="#about"
+                    href="/#about"
                     className="hover:text-gray-300 transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const el = document.getElementById("about");
-                      if (el) {
-                        const y =
-                          el.getBoundingClientRect().top +
-                          window.pageYOffset -
-                          100;
-                        window.scrollTo({ top: y, behavior: "smooth" });
-                      }
-                    }}
+                    onClick={(e) => navigateToSection(e, "about")}
                   >
                     About Us
                   </a>
                 </li>
                 <li>
                   <a
-                    href="#services"
+                    href="/#services"
                     className="hover:text-gray-300 transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const el = document.getElementById("services");
-                      if (el) {
-                        const y =
-                          el.getBoundingClientRect().top +
-                          window.pageYOffset -
-                          100;
-                        window.scrollTo({ top: y, behavior: "smooth" });
-                      }
-                    }}
+                    onClick={(e) => navigateToSection(e, "services")}
                   >
                     Services
                   </a>
                 </li>
                 <li>
                   <a
-                    href="#works"
+                    href="/#works"
                     className="hover:text-gray-300 transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const el = document.getElementById("works");
-                      if (el) {
-                        const y =
-                          el.getBoundingClientRect().top +
-                          window.pageYOffset -
-                          100;
-                        window.scrollTo({ top: y, behavior: "smooth" });
-                      }
-                    }}
+                    onClick={(e) => navigateToSection(e, "works")}
                   >
                     Works
                   </a>
                 </li>
                 <li>
+                  <a href="/demo" className="hover:text-gray-300 transition-colors">
+                    Live Demo
+                  </a>
+                </li>
+                <li>
                   <a
-                    href="#contact"
+                    href="/#contact"
                     className="hover:text-gray-300 transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const el = document.getElementById("contact");
-                      if (el) {
-                        const y =
-                          el.getBoundingClientRect().top +
-                          window.pageYOffset -
-                          100;
-                        window.scrollTo({ top: y, behavior: "smooth" });
-                      }
-                    }}
+                    onClick={(e) => navigateToSection(e, "contact")}
                   >
                     Contact Us
                   </a>

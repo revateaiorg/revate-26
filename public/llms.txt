@@ -1,23 +1,34 @@
 # Revate AI
 
-> Revate AI is an AI automation and web development agency based in Chennai, Tamil Nadu, India. We build AI voice receptionists, chatbots, n8n workflow automations, custom websites, and UI/UX designs around business workflows.
+> Revate AI is an AI automation and web development agency based in Chennai, Tamil Nadu, India. We build multilingual AI voice receptionists (English and Tamil), WhatsApp and web AI chatbots, n8n workflow automations, custom websites, and UI/UX designs around real business workflows.
 
 Canonical website: https://www.revateai.com/
+Interactive live demo: https://www.revateai.com/demo
 
 ## Services
 
-- [AI voice receptionists](https://www.revateai.com/#ai-voice-receptionists): Call handling, common questions, appointment booking, and handoffs to a team.
-- [Workflow automation](https://www.revateai.com/#workflow-automation): Connect CRMs, email, forms, and other supported tools through n8n workflows.
-- [AI chatbots](https://www.revateai.com/#ai-chatbots): Business information, lead capture, customer support, and escalation.
-- [Custom web development](https://www.revateai.com/#web-development): Responsive business websites with clear enquiry journeys and technical SEO foundations.
-- [UI/UX design](https://www.revateai.com/#ui-ux-design): User journeys, prototypes, and interface design.
+- [AI voice receptionists](https://www.revateai.com/#ai-voice-receptionists): 24/7 inbound call handling, FAQ answers, appointment booking, English and Tamil language support, and human handoffs.
+- [AI workflow automation](https://www.revateai.com/#workflow-automation): Custom workflows connecting CRMs, email, forms, calendars, and spreadsheets.
+- [AI chatbots](https://www.revateai.com/#ai-chatbots): WhatsApp and web chatbots trained on business information for lead capture, customer support, and escalation.
+- [Custom web development](https://www.revateai.com/#web-development): Responsive business websites built with clear enquiry journeys, performance, and technical SEO/GEO foundations.
+- [UI/UX design](https://www.revateai.com/#ui-ux-design): User journeys, prototypes, and interface design systems.
 
-## Business information
+## Interactive Demo & Capabilities
 
-- Location: Chennai, Tamil Nadu, India
+- [AI Receptionist Demo](https://www.revateai.com/demo): Interactive walkthrough demonstrating WhatsApp appointment booking and English/Tamil voice call handling for service businesses.
+
+## Business Information & Geography
+
+- Base location: Chennai, Tamil Nadu, India (13.0827, 80.2707)
+- Service region: Chennai, Tamil Nadu, India, and remote clients globally
+- Supported AI languages: English, Tamil
 - [XML business profile](https://www.revateai.com/business-profile.xml)
+- [Sitemap](https://www.revateai.com/sitemap.xml)
 
-- [About the agency](https://www.revateai.com/#about)
+## Key Pages & Contacts
+
+- [Why choose Revate AI](https://www.revateai.com/#about)
+- [Services](https://www.revateai.com/#services)
 - [Selected projects](https://www.revateai.com/#works)
 - [Project process](https://www.revateai.com/#process)
 - [Frequently asked questions](https://www.revateai.com/#faq)

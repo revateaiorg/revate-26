@@ -22,11 +22,16 @@ const profile = `<?xml version="1.0" encoding="UTF-8"?>
     <city>${xml(site.location.city)}</city>
     <region code="${site.location.regionCode}">${xml(site.location.region)}</region>
     <country code="${site.location.countryCode}">${xml(site.location.country)}</country>
+    <geo><latitude>${xml(site.geo.latitude)}</latitude><longitude>${xml(site.geo.longitude)}</longitude></geo>
   </location>
+  <languages>
+${site.languages.map((lang) => `    <language>${xml(lang)}</language>`).join("\n")}
+  </languages>
   <contact><email>${xml(site.email)}</email><telephone>${xml(site.phone)}</telephone></contact>
   <services>
 ${services.map((service) => `    <service><name>${xml(service.title)}</name><url>${xml(`${site.url}#${service.id}`)}</url></service>`).join("\n")}
   </services>
+  <demo>${xml(`${site.url}demo`)}</demo>
   <socialPreview width="1200" height="630">${xml(new URL(site.image, site.url).href)}</socialPreview>
   <sitemap>${xml(`${site.url}sitemap.xml`)}</sitemap>
 </businessProfile>
