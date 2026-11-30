@@ -10,7 +10,7 @@ export const KEYFRAMES = `
 @keyframes demo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 `;
 
-export const CONTAINER = 'w-full max-w-[1180px] mx-auto px-7 max-[760px]:px-[18px]';
+export const CONTAINER = 'w-full max-w-[1300px] mx-auto max-[760px]:px-[18px]';
 
 export const SECTION_WRAP =
   'flex items-center max-[980px]:block bg-white pt-[66px] pb-16 max-[980px]:pt-14 max-[980px]:pb-[52px]';

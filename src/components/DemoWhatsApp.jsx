@@ -258,18 +258,16 @@ export default function DemoWhatsApp() {
   return (
     <section id="whatsapp-demo" className={SECTION_WRAP}>
       <div className={CONTAINER}>
-        <div className="grid grid-cols-[1fr_340px] gap-14 items-center max-[1040px]:grid-cols-1 max-[1040px]:gap-10">
-          {/* LEFT: heading + flow + live lead card + prompts, all in one column */}
-          <div className="flex flex-col gap-6 min-w-0">
-            <div className="flex items-end justify-between gap-5 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-3">
-              <div>
-                <span className={KICKER}>01 · WHATSAPP</span>
-                <h2 className={SECTION_H2}>Message to booking request.</h2>
-                <p className={SECTION_P}>
-                  Answers treatment questions, checks slot preference, and collects contact
-                  details for confirmation.
-                </p>
-              </div>
+        <div className="grid grid-cols-[1fr_340px] gap-14 items-center max-[1040px]:grid-cols-1 max-[1040px]:gap-10 max-[640px]:gap-6">          {/* LEFT: heading + flow + live lead card + prompts, all in one column */}
+          <div className="flex flex-col gap-6 min-w-0 max-[640px]:contents">
+            <div className="flex items-end justify-between gap-5 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-3 max-[640px]:order-1">              <div>
+              <span className={KICKER}>01 · WHATSAPP</span>
+              <h2 className={SECTION_H2}>Message to booking request.</h2>
+              <p className={SECTION_P}>
+                Answers treatment questions, checks slot preference, and collects contact
+                details for confirmation.
+              </p>
+            </div>
               <div className="flex items-center gap-2 shrink-0">
                 <button type="button" className={CONTROL_BTN} onClick={replay}>
                   <RotateCcw size={14} /> Replay
@@ -282,7 +280,7 @@ export default function DemoWhatsApp() {
               </div>
             </div>
 
-            <div className="grid grid-cols-[1.05fr_1fr] gap-4 items-stretch max-[760px]:grid-cols-1">
+            <div className="grid grid-cols-[1.05fr_1fr] gap-4 items-stretch max-[760px]:grid-cols-1 max-[640px]:order-3">
               {/* Flow timeline */}
               <div className="rounded-[18px] border border-[#e4e9f0] bg-white p-5 shadow-[0_18px_40px_-28px_rgba(15,23,42,0.18)]">
                 <div className="flex items-center justify-between mb-4">
@@ -307,10 +305,10 @@ export default function DemoWhatsApp() {
                         )}
                         <span
                           className={`relative shrink-0 w-[31px] h-[31px] rounded-full grid place-items-center text-[11px] font-bold border transition duration-300 ${isActive
-                              ? 'bg-[#2563eb] text-white border-[#2563eb] shadow-[0_0_0_4px_rgba(37,99,235,0.14)]'
-                              : isDone
-                                ? 'bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]'
-                                : 'bg-[#f8fafc] text-[#64748b] border-[#e2e8f0]'
+                            ? 'bg-[#2563eb] text-white border-[#2563eb] shadow-[0_0_0_4px_rgba(37,99,235,0.14)]'
+                            : isDone
+                              ? 'bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]'
+                              : 'bg-[#f8fafc] text-[#64748b] border-[#e2e8f0]'
                             }`}
                         >
                           {isDone && !isActive ? <Check size={14} strokeWidth={2.6} /> : item.step}
@@ -336,8 +334,8 @@ export default function DemoWhatsApp() {
                   <span className="text-[13px] font-[650] text-[#192536]">Lead captured</span>
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold border transition-colors duration-300 ${leadComplete
-                        ? 'bg-[#ecfdf3] text-[#15803d] border-[#bbf7d0]'
-                        : 'bg-[#f1f5f9] text-[#64748b] border-[#e2e8f0]'
+                      ? 'bg-[#ecfdf3] text-[#15803d] border-[#bbf7d0]'
+                      : 'bg-[#f1f5f9] text-[#64748b] border-[#e2e8f0]'
                       }`}
                   >
                     <span
@@ -376,11 +374,10 @@ export default function DemoWhatsApp() {
             </div>
 
             {/* Try a question */}
-            <div className="rounded-[18px] border border-[#e4e9f0] bg-[#f8fafc] px-5 py-4">
-              <div className="flex flex-wrap justify-between items-center gap-1.5 mb-3">
-                <span className="text-[13px] font-[650] text-[#192536]">Try it yourself</span>
-                <small className="text-[11.5px] text-[#64748b]">Tap a question or type in the phone</small>
-              </div>
+            <div className="rounded-[18px] border border-[#e4e9f0] bg-[#f8fafc] px-5 py-4 max-[640px]:order-4">              <div className="flex flex-wrap justify-between items-center gap-1.5 mb-3">
+              <span className="text-[13px] font-[650] text-[#192536]">Try it yourself</span>
+              <small className="text-[11.5px] text-[#64748b]">Tap a question or type in the phone</small>
+            </div>
               <div className="flex flex-wrap gap-2">
                 {QUICK_TEST_PROMPTS.map((prompt) => (
                   <button
@@ -397,7 +394,7 @@ export default function DemoWhatsApp() {
           </div>
 
           {/* RIGHT: iPhone + WhatsApp UI (unchanged) */}
-          <div className={PHONE_STAGE}>
+          <div className={`${PHONE_STAGE} max-[640px]:order-2`}>
             <IphoneFrame screenClass="bg-[#f6f7f5]">
               <IosStatusBar />
 

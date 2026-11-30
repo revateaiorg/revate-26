@@ -46,7 +46,7 @@ export default function DemoAction({ onOpenContact, onReach }) {
     <section
       id="demo-action"
       ref={sectionRef}
-      className="bg-[#f8fbff] pt-[92px] pb-[108px] max-[760px]:pt-16 max-[760px]:pb-[76px]"
+      className=" pt-[92px] pb-[108px] max-[760px]:pt-16 max-[760px]:pb-[76px]"
     >
       <div className={CONTAINER}>
         <div className="relative overflow-hidden flex items-center justify-between gap-8 px-10 py-12 rounded-[26px] border border-[#dce8f8] bg-gradient-to-br from-white to-[#f5f9ff] text-[#172640] shadow-[0_24px_60px_-40px_rgba(25,76,150,0.3),0_5px_20px_rgba(18,47,87,0.04)] before:content-[''] before:absolute before:w-[340px] before:h-[240px] before:-right-[120px] before:-top-[120px] before:rounded-full before:bg-[radial-gradient(circle,rgba(63,137,238,0.13),transparent_70%)] before:pointer-events-none max-[980px]:flex-col max-[980px]:items-start max-[980px]:px-7 max-[760px]:py-[34px] max-[760px]:bg-white max-[420px]:px-[22px]">

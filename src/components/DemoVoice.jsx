@@ -97,8 +97,8 @@ function CallCtrlButton({ active, speaker = false, pressed, onClick, icon, label
     >
       <span
         className={`w-12 h-12 rounded-full border grid place-items-center transition duration-200 group-hover:scale-[1.03] ${active
-            ? 'bg-white text-[#0f172a] border-white shadow-[0_0_0_4px_rgba(255,255,255,0.18),0_8px_20px_rgba(0,0,0,0.25)]'
-            : 'bg-white/[.14] border-white/[.12] group-hover:bg-white/[.22]'
+          ? 'bg-white text-[#0f172a] border-white shadow-[0_0_0_4px_rgba(255,255,255,0.18),0_8px_20px_rgba(0,0,0,0.25)]'
+          : 'bg-white/[.14] border-white/[.12] group-hover:bg-white/[.22]'
           }`}
       >
         {icon}
@@ -299,13 +299,14 @@ export default function DemoVoice({ onCallEnded }) {
   return (
     <section id="voice-demo" className={SECTION_WRAP}>
       <div className={CONTAINER}>
-        <div className="grid grid-cols-[340px_1fr] gap-14 items-center max-[1040px]:grid-cols-1 max-[1040px]:gap-10">
-          {/* LEFT: iPhone call screen (unchanged) */}
-          <div className={`${PHONE_STAGE} max-[1040px]:order-last`}>
+        <div className="grid grid-cols-[340px_1fr] gap-14 items-center max-[1040px]:grid-cols-1 max-[1040px]:gap-10 max-[640px]:gap-6">
+          {/* LEFT: iPhone call screen.
+              Tablet (641-1040px): phone goes last. Phone (<=640px): order-2, after the heading block. */}
+          <div className={`${PHONE_STAGE} min-[641px]:max-[1040px]:order-last max-[640px]:order-2`}>
             <IphoneFrame
               screenClass={`text-[#f8fafc] ${playing
-                  ? 'bg-[radial-gradient(120%_65%_at_50%_24%,rgba(59,130,246,0.36)_0%,transparent_62%),linear-gradient(175deg,#1d2e4a_0%,#101c33_50%,#090e1a_100%)]'
-                  : 'bg-[radial-gradient(120%_60%_at_50%_18%,rgba(37,99,235,0.22)_0%,transparent_60%),linear-gradient(175deg,#1b273b_0%,#10192b_48%,#090e1a_100%)]'
+                ? 'bg-[radial-gradient(120%_65%_at_50%_24%,rgba(59,130,246,0.36)_0%,transparent_62%),linear-gradient(175deg,#1d2e4a_0%,#101c33_50%,#090e1a_100%)]'
+                : 'bg-[radial-gradient(120%_60%_at_50%_18%,rgba(37,99,235,0.22)_0%,transparent_60%),linear-gradient(175deg,#1b273b_0%,#10192b_48%,#090e1a_100%)]'
                 }`}
             >
               <IosStatusBar light />
@@ -314,8 +315,8 @@ export default function DemoVoice({ onCallEnded }) {
                 <span className="inline-flex items-center gap-1.5 px-[9px] py-[3px] rounded-full bg-white/10 border border-white/[.12] text-[10px] font-semibold tracking-[0.02em] text-[#dbeafe]">
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${playing
-                        ? 'bg-[#22c55e] shadow-[0_0_0_4px_rgba(34,197,94,0.25)]'
-                        : 'bg-[#60a5fa]'
+                      ? 'bg-[#22c55e] shadow-[0_0_0_4px_rgba(34,197,94,0.25)]'
+                      : 'bg-[#60a5fa]'
                       }`}
                   />
                   {playing
@@ -471,8 +472,8 @@ export default function DemoVoice({ onCallEnded }) {
                 <button
                   type="button"
                   className={`flex-1 max-w-[146px] h-10 border-0 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-[650] text-white cursor-pointer transition duration-150 hover:scale-[1.02] hover:brightness-105 bg-gradient-to-b ${playing
-                      ? 'from-[#3b82f6] to-[#2563eb] shadow-[0_8px_20px_rgba(37,99,235,0.45)]'
-                      : 'from-[#22c55e] to-[#16a34a] shadow-[0_8px_20px_rgba(22,163,74,0.45)]'
+                    ? 'from-[#3b82f6] to-[#2563eb] shadow-[0_8px_20px_rgba(37,99,235,0.45)]'
+                    : 'from-[#22c55e] to-[#16a34a] shadow-[0_8px_20px_rgba(22,163,74,0.45)]'
                     }`}
                   onClick={togglePlay}
                   aria-label={playing ? 'Pause call audio' : 'Play call audio on speaker'}
@@ -505,9 +506,12 @@ export default function DemoVoice({ onCallEnded }) {
             </IphoneFrame>
           </div>
 
-          {/* RIGHT: heading + language tabs + capabilities + audio panel, one column */}
-          <div className="flex flex-col gap-6 min-w-0 max-[1040px]:order-first">
-            <div>
+          {/* RIGHT: heading + language tabs + capabilities + audio panel.
+              On phones this wrapper becomes `display: contents`, so each child
+              is ordered individually around the phone. */}
+          <div className="flex flex-col gap-6 min-w-0 max-[1040px]:order-first max-[640px]:contents">
+            {/* Phone order 1: heading, description, language tabs */}
+            <div className="max-[640px]:order-1">
               <span className={KICKER}>02 · VOICE CALL</span>
               <h2 className={`${SECTION_H2} [&_span]:text-[#3b82f6]`}>
                 Multilingual call handling. <span>English &amp; Tamil.</span>
@@ -528,8 +532,8 @@ export default function DemoVoice({ onCallEnded }) {
                     role="tab"
                     aria-selected={voiceLang === tab.id}
                     className={`px-[18px] py-2 rounded-[9px] border-0 text-[13px] font-semibold cursor-pointer transition duration-200 max-[640px]:flex-1 max-[640px]:text-center ${voiceLang === tab.id
-                        ? 'bg-white text-[#1d4ed8] shadow-[0_4px_10px_-4px_rgba(15,23,42,0.15)]'
-                        : 'bg-transparent text-[#475569]'
+                      ? 'bg-white text-[#1d4ed8] shadow-[0_4px_10px_-4px_rgba(15,23,42,0.15)]'
+                      : 'bg-transparent text-[#475569]'
                       }`}
                     onClick={() => switchVoiceLanguage(tab.id)}
                   >
@@ -539,8 +543,8 @@ export default function DemoVoice({ onCallEnded }) {
               </div>
             </div>
 
-            {/* Capabilities — light up in order as the call plays */}
-            <div className="grid grid-cols-2 gap-3 max-[640px]:grid-cols-1">
+            {/* Phone order 3: capabilities — light up in order as the call plays */}
+            <div className="grid grid-cols-2 gap-3 max-[640px]:grid-cols-1 max-[640px]:order-3">
               {VOICE_CAPABILITIES.map((cap, idx) => {
                 const Icon = cap.icon;
                 const isActive = playing && activeCap === idx;
@@ -549,14 +553,14 @@ export default function DemoVoice({ onCallEnded }) {
                   <div
                     key={cap.title}
                     className={`flex items-start gap-3 p-4 rounded-[16px] border transition duration-300 ${isActive
-                        ? 'bg-[#f8fbff] border-[#93c5fd] shadow-[0_14px_30px_-18px_rgba(37,99,235,0.35)]'
-                        : 'bg-white border-[#e4e9f0]'
+                      ? 'bg-[#f8fbff] border-[#93c5fd] shadow-[0_14px_30px_-18px_rgba(37,99,235,0.35)]'
+                      : 'bg-white border-[#e4e9f0]'
                       }`}
                   >
                     <div
                       className={`flex-none w-[38px] h-[38px] rounded-[10px] grid place-items-center border transition-colors duration-300 ${isActive
-                          ? 'bg-[#2563eb] border-[#2563eb] text-white'
-                          : 'bg-[#eff6ff] border-[#dbeafe] text-[#2563eb]'
+                        ? 'bg-[#2563eb] border-[#2563eb] text-white'
+                        : 'bg-[#eff6ff] border-[#dbeafe] text-[#2563eb]'
                         }`}
                     >
                       {isDone ? <Check size={18} strokeWidth={2.4} /> : <Icon size={19} />}
@@ -570,8 +574,8 @@ export default function DemoVoice({ onCallEnded }) {
               })}
             </div>
 
-            {/* Audio panel */}
-            <div className="px-5 py-[18px] rounded-[18px] bg-gradient-to-b from-[#f8fbff] to-white border border-[#bfdbfe] shadow-[0_18px_40px_-28px_rgba(37,99,235,0.28)]">
+            {/* Phone order 4: audio panel */}
+            <div className="px-5 py-[18px] rounded-[18px] bg-gradient-to-b from-[#f8fbff] to-white border border-[#bfdbfe] shadow-[0_18px_40px_-28px_rgba(37,99,235,0.28)] max-[640px]:order-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold tracking-[0.08em] text-[#1d4ed8]">
                   <PhoneCall size={14} /> {activeTrack.label.toUpperCase()} CALL AUDIO
