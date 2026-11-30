@@ -77,6 +77,22 @@ const Home = () => {
   const handlePreloaderComplete = () => {
     setShowPreloader(false);
     lenisRef.current?.start();
+
+    // If the URL has a hash (e.g. /#about from a cross-page link), scroll to it
+    // after a short delay so the DOM/Lenis are fully ready.
+    const hash = window.location.hash; // e.g. "#about"
+    if (hash) {
+      window.setTimeout(() => {
+        const target = document.querySelector(hash);
+        if (!target) return;
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(target, { offset: -100 });
+        } else {
+          const y = target.getBoundingClientRect().top + window.pageYOffset - 100;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+      }, 120); // small delay so lenis has fully started
+    }
   };
 
   return (
