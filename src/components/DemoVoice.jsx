@@ -16,7 +16,8 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import englishVoiceSample from '../assets/audio/recording.wav';
+import englishVoiceSample from '../assets/audio/recording_english.wav';
+import tamilVoiceSample from '../assets/audio/recording_tamil.wav';
 import IphoneFrame, { IosHomeIndicator, IosStatusBar } from './IphoneFrame';
 import {
   BTN_PRIMARY_SM,
@@ -39,7 +40,7 @@ const VOICE_AUDIO_TRACKS = {
     id: 'ta',
     label: 'Tamil',
     // Swap with dedicated Tamil audio file when added
-    src: englishVoiceSample,
+    src: tamilVoiceSample,
   },
 };
 
